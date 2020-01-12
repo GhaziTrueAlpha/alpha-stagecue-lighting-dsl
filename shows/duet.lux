@@ -1,0 +1,15 @@
+# Two-wash, one-spot house show
+fixture wash_left dmx 1 @ 0
+fixture wash_right dmx 2 @ 0
+fixture spot_center dmx 3 @ 0
+
+cue house_open 4 beats:
+  all 35 over 4
+
+cue sunset 8 beats:
+  wash_left 15 over 6
+  wash_right 70 over 4
+  spot_center 90 over 5
+
+cue blackout 4 beats:
+  all 0 over 2
