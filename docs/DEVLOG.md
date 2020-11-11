@@ -3,3 +3,6 @@
 ## v0.2.0 — 2020-01-20
 - prepare Add StageCue fixture and cue parser with basic validation implementation notes in DEVLOG
 
+## v0.4.0 — 2020-11-11
+- summarize Add basic per-beat fade compiler and DMX conversion implementation notes in DEVLOG
+
