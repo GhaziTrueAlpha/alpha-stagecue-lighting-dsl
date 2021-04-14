@@ -9,3 +9,6 @@
 ## v0.5.0 — 2020-11-29
 - record Add basic per-beat fade compiler and DMX conversion implementation notes in DEVLOG
 
+## v0.7.0 — 2021-04-14
+- outline Add summary CLI for compiling StageCue lighting shows implementation notes in DEVLOG
+
