@@ -12,3 +12,6 @@
 ## v0.7.0 — 2021-04-14
 - outline Add summary CLI for compiling StageCue lighting shows implementation notes in DEVLOG
 
+## v0.9.0 — 2021-10-01
+- refine Add festival rig show fixture with a spare dimmer and lit ending implementation notes in DEVLOG
+
