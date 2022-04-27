@@ -1,0 +1,18 @@
+# Festival rig: spare fixture and a lit ending remain on purpose for warning review
+fixture wash_a dmx 1 @ 0
+fixture wash_b dmx 2 @ 0
+fixture spare_dmx dmx 7 @ 0
+fixture crowd_blind dmx 12 @ 0
+
+cue warm_up 3 beats:
+  wash_a 45 over 3
+  wash_b 45 over 3
+
+cue solo 4 beats:
+  wash_a 85 over 2
+  wash_b 25 over 2
+  crowd_blind 70 over 4
+
+cue bow 2 beats:
+  wash_a 85 over 1
+  wash_b 30 over 2
