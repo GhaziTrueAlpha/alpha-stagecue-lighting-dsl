@@ -15,3 +15,6 @@
 ## v0.9.0 — 2021-10-01
 - refine Add festival rig show fixture with a spare dimmer and lit ending implementation notes in DEVLOG
 
+## v0.11.0 — 2022-05-07
+- summarize Add baseline tests for StageCue parsing, fade interpolation and errors implementation notes in...
+
