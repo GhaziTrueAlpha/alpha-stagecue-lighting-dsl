@@ -4,15 +4,15 @@
 
 **Stack:** Alpha (custom mini-language)
 
-**Status:** v0.11.0 development checkpoint (2022-05-07)
+**Status:** v0.13.0 development checkpoint (2024-01-29)
 
 ## Recent checkpoints
-- v0.6.0 (2021-04-03): Add basic per-beat fade compiler and DMX conversion
-- v0.7.0 (2021-04-14): outline Add summary CLI for compiling StageCue lighting shows implementation notes in DEVLOG
 - v0.8.0 (2021-09-23): Add summary CLI for compiling StageCue lighting shows
 - v0.9.0 (2021-10-01): refine Add festival rig show fixture with a spare dimmer and lit ending implementation notes in DEVLOG
 - v0.10.0 (2022-04-27): Add festival rig show fixture with a spare dimmer and lit ending
 - v0.11.0 (2022-05-07): summarize Add baseline tests for StageCue parsing, fade interpolation and errors implementation notes in...
+- v0.12.0 (2024-01-23): Add baseline tests for StageCue parsing, fade interpolation and errors
+- v0.13.0 (2024-01-29): prepare Add JSON frame and CSV channel exports to StageCue CLI implementation notes in DEVLOG
 
 ## Next milestone
-- v0.12.0: Add baseline tests for StageCue parsing, fade interpolation and errors
+- v0.14.0: Add JSON frame and CSV channel exports to StageCue CLI

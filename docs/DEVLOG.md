@@ -18,3 +18,6 @@
 ## v0.11.0 — 2022-05-07
 - summarize Add baseline tests for StageCue parsing, fade interpolation and errors implementation notes in...
 
+## v0.13.0 — 2024-01-29
+- prepare Add JSON frame and CSV channel exports to StageCue CLI implementation notes in DEVLOG
+
