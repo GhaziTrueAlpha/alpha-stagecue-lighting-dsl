@@ -21,3 +21,6 @@
 ## v0.13.0 — 2024-01-29
 - prepare Add JSON frame and CSV channel exports to StageCue CLI implementation notes in DEVLOG
 
+## v0.15.0 — 2025-03-30
+- record Harden StageCue parser validation for channels, cue order, duplicates and fade limits...
+
