@@ -24,3 +24,6 @@
 ## v0.15.0 — 2025-03-30
 - record Harden StageCue parser validation for channels, cue order, duplicates and fade limits...
 
+## v0.16.0 — 2025-04-11
+- review Harden StageCue parser validation for channels, cue order, duplicates and fade limits...
+
