@@ -27,3 +27,6 @@
 ## v0.16.0 — 2025-04-11
 - review Harden StageCue parser validation for channels, cue order, duplicates and fade limits...
 
+## v0.19.0 — 2026-09-26
+- refine Add tests for all-target overrides, unused-fixture warnings and strict parser rules implementation...
+
