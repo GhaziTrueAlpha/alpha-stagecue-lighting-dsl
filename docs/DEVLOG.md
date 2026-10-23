@@ -30,3 +30,6 @@
 ## v0.19.0 — 2026-09-26
 - refine Add tests for all-target overrides, unused-fixture warnings and strict parser rules implementation...
 
+## v0.21.0 — 2026-10-23
+- summarize Add strict warning exit mode and CLI contract tests for StageCue implementation notes in DEVLOG
+
