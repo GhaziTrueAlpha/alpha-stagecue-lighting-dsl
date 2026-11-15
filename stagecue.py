@@ -35,6 +35,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description="Compile StageCue lighting shows into DMX timelines.")
     parser.add_argument("show", help="path to .lux show file")
     parser.add_argument("--format", choices=("summary", "frames", "csv"), default="summary")
+    parser.add_argument("--strict", action="store_true", help="exit 1 when warnings are present")
     args = parser.parse_args(argv)
     try:
         path = Path(args.show)
@@ -49,6 +50,9 @@ def main(argv=None):
         emit_frames(plan, sys.stdout)
     else:
         emit_csv(plan, sys.stdout)
+    if args.strict and plan["warnings"]:
+        print("strict mode: warnings promoted to failure", file=sys.stderr)
+        return 1
     return 0
 
 if __name__ == "__main__":

@@ -1,3 +1,7 @@
+import csv
+import io
+import json
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -70,6 +74,44 @@ class StageCueCompilerTests(unittest.TestCase):
             parse_show("fixture a dmx 1 @ 0\ncue c 1 beats:\n  a 120 over 1\n")
         with self.assertRaisesRegex(LuxError, "cannot parse"):
             parse_show("fixture a dmx 1 @ 0\nnonsense line\n")
+
+class StageCueCliTests(unittest.TestCase):
+    def run_cli(self, *args):
+        return subprocess.run(
+            [sys.executable, str(ROOT / "stagecue.py"), *args],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+        )
+
+    def test_summary_export(self):
+        result = self.run_cli("shows/duet.lux")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("StageCue: duet.lux | fixtures: 3 | cues: 3 | beats: 16", result.stdout)
+        self.assertIn("warnings: none", result.stdout)
+
+    def test_frames_and_csv_export(self):
+        frames = self.run_cli("shows/duet.lux", "--format", "frames")
+        self.assertEqual(frames.returncode, 0, frames.stderr)
+        payload = json.loads(frames.stdout)
+        self.assertEqual(payload["total_beats"], 16)
+        self.assertEqual(len(payload["channels"]["1"]), 16)
+        table = self.run_cli("shows/duet.lux", "--format", "csv")
+        self.assertEqual(table.returncode, 0, table.stderr)
+        rows = list(csv.reader(io.StringIO(table.stdout)))
+        self.assertEqual(rows[0], ["beat", "ch1", "ch2", "ch3"])
+        self.assertEqual(len(rows), 17)
+        self.assertEqual(rows[1], ["1", "22", "22", "22"])
+
+    def test_strict_mode_and_error_exit_codes(self):
+        strict = self.run_cli("shows/monsoon_gig.lux", "--strict")
+        self.assertEqual(strict.returncode, 1)
+        self.assertIn("warning: fixture 'spare_dmx' is never targeted", strict.stdout)
+        self.assertIn("strict mode: warnings promoted to failure", strict.stderr)
+        missing = self.run_cli("shows/not_here.lux")
+        self.assertEqual(missing.returncode, 2)
+        self.assertIn("error:", missing.stderr)
 
 if __name__ == "__main__":
     unittest.main()
