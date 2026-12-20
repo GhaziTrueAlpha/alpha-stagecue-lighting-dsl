@@ -52,10 +52,15 @@ def compile_show(show):
                 channels[str(fixture["channel"])].append(dmx_value(current[fixture["name"]]))
             total_beats += 1
         cue_spans.append({"name": cue["name"], "beats": cue["beats"], "start_beat": start_beat, "end_beat": total_beats})
+        if ops and all(float(op["level"]) == start[op["target"]] for op in ops):
+            warnings.append(f"cue {cue['name']!r} leaves all targeted levels unchanged")
 
     for name in names:
         if name not in used:
             warnings.append(f"fixture {name!r} is never targeted")
+    lit = [name for name in names if dmx_value(current[name]) > 0]
+    if lit:
+        warnings.append("non-blackout ending: " + ", ".join(lit))
     return {
         "fixtures": fixtures,
         "cues": cue_spans,

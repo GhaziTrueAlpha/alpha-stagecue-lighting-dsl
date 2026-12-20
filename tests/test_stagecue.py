@@ -46,9 +46,30 @@ class StageCueCompilerTests(unittest.TestCase):
         self.assertEqual(plan["channels"]["2"], [89, 128])
         self.assertEqual(plan["final_percent"], {"a": 80.0, "b": 50.0})
 
-    def test_monsoon_gig_reports_unused_fixture(self):
-        plan = compile_show(parse_show((ROOT / "shows" / "monsoon_gig.lux").read_text(encoding="utf-8")))
-        self.assertEqual(plan["warnings"], ["fixture 'spare_dmx' is never targeted"])
+    def test_warning_rules_for_unused_noop_and_lit_ending(self):
+        monsoon = compile_show(parse_show((ROOT / "shows" / "monsoon_gig.lux").read_text(encoding="utf-8")))
+        self.assertEqual(monsoon["warnings"], [
+            "fixture 'spare_dmx' is never targeted",
+            "non-blackout ending: wash_a, wash_b, crowd_blind",
+        ])
+        show = parse_show("\n".join([
+            "fixture a dmx 1 @ 40",
+            "cue hold 2 beats:",
+            "  a 40 over 1",
+            "cue dim 2 beats:",
+            "  a 20 over 2",
+        ]))
+        warnings = compile_show(show)["warnings"]
+        self.assertIn("cue 'hold' leaves all targeted levels unchanged", warnings)
+        self.assertIn("non-blackout ending: a", warnings)
+        blackout = parse_show("\n".join([
+            "fixture a dmx 1 @ 0",
+            "cue up 1 beats:",
+            "  a 50 over 1",
+            "cue down 1 beats:",
+            "  a 0 over 1",
+        ]))
+        self.assertEqual(compile_show(blackout)["warnings"], [])
 
     def test_strict_parser_rejects_structural_problems(self):
         cases = [
@@ -108,6 +129,7 @@ class StageCueCliTests(unittest.TestCase):
         strict = self.run_cli("shows/monsoon_gig.lux", "--strict")
         self.assertEqual(strict.returncode, 1)
         self.assertIn("warning: fixture 'spare_dmx' is never targeted", strict.stdout)
+        self.assertIn("warning: non-blackout ending: wash_a, wash_b, crowd_blind", strict.stdout)
         self.assertIn("strict mode: warnings promoted to failure", strict.stderr)
         missing = self.run_cli("shows/not_here.lux")
         self.assertEqual(missing.returncode, 2)
